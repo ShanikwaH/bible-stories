@@ -211,7 +211,7 @@ const BRAND = {
   byline: "by AnalyticsByShanikwa",
   url: "https://analyticsbyshanikwa.com",
   support: "hello@analyticsbyshanikwa.com",
-  version: "1.6.3",
+  version: "1.6.4",
   examLabel: "Timed challenge",
   correctMsg: "Great job! 🎉",
   courseWord: "Group",
@@ -561,7 +561,7 @@ function focusBlock(d) {
   return `<details class="fcbox"${d.focusOpen === false ? "" : " open"}><summary>📋 ${esc(d.report?.title || "Focus areas")}</summary>
     ${d.report?.lines?.length ? `<p class="muted" style="font-size:.85rem;margin:6px 0">${d.report.lines.map(esc).join("<br>")}</p>` : ""}<ul class="fclist">${rows}</ul></details>`;
 }
-const tagPills = q => (q.tags || []).includes("wgu-tricky") ? `<span class="pill warn">⚡ WGU tricky</span>` : "";
+const tagPills = q => ((q.tags || []).includes("wgu-tricky") ? `<span class="pill warn">⚡ WGU tricky</span>` : "") + ((q.tags || []).includes("oa-concept") ? `<span class="pill">🧠 Concept check</span>` : "");
 
 /* ============ SESSION SETUP ============ */
 function openSetup(deckId, mode, weakOnly = false, focusTag = "") {
